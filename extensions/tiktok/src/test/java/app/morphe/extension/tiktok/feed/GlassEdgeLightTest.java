@@ -77,13 +77,17 @@ public class GlassEdgeLightTest {
     }
 
     @Test
-    public void theSwitchStartsOffAndTakesNoRestart() {
+    public void theSwitchStartsOnAndTakesNoRestart() {
         assertEquals("glass_edge_light", Settings.GLASS_EDGE_LIGHT.key);
-        assertFalse(Settings.GLASS_EDGE_LIGHT.defaultValue);
+        assertTrue("the rim light starts on now", Settings.GLASS_EDGE_LIGHT.defaultValue);
         assertFalse("read on each draw, so no restart", Settings.GLASS_EDGE_LIGHT.rebootApp);
-        assertFalse("off to begin with", GlassEdgeLight.wanted());
+        // A shared sandbox may carry a saved value from an earlier class, so the switch's own
+        // behavior is checked through saves, and the default itself through the field above.
         Settings.GLASS_EDGE_LIGHT.save(true);
         assertTrue(GlassEdgeLight.wanted());
+        Settings.GLASS_EDGE_LIGHT.save(false);
+        assertFalse("the switch turns it off", GlassEdgeLight.wanted());
+        Settings.GLASS_EDGE_LIGHT.save(true);
         PausedProcess.set(true);
         assertFalse("Pause Hushfeed turns it off", GlassEdgeLight.wanted());
     }

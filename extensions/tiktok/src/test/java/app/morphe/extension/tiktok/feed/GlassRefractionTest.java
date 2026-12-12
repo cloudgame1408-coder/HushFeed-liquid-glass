@@ -40,13 +40,17 @@ public class GlassRefractionTest {
     }
 
     @Test
-    public void theSwitchStartsOffAndTakesNoRestart() {
+    public void theSwitchStartsOnAndTakesNoRestart() {
         assertEquals("glass_refraction", Settings.GLASS_REFRACTION.key);
-        assertFalse(Settings.GLASS_REFRACTION.defaultValue);
+        assertTrue("the edge bend starts on now", Settings.GLASS_REFRACTION.defaultValue);
         assertFalse("read on each draw, so no restart", Settings.GLASS_REFRACTION.rebootApp);
-        assertFalse("off to begin with", GlassRefraction.wanted());
+        // A shared sandbox may carry a saved value from an earlier class, so the switch's own
+        // behavior is checked through saves, and the default itself through the field above.
         Settings.GLASS_REFRACTION.save(true);
         assertTrue(GlassRefraction.wanted());
+        Settings.GLASS_REFRACTION.save(false);
+        assertFalse("the switch turns it off", GlassRefraction.wanted());
+        Settings.GLASS_REFRACTION.save(true);
         PausedProcess.set(true);
         assertFalse("Pause Hushfeed turns it off", GlassRefraction.wanted());
     }
