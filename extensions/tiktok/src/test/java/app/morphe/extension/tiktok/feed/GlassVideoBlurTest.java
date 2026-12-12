@@ -109,13 +109,17 @@ public class GlassVideoBlurTest {
     }
 
     @Test
-    public void theSwitchSitsUnderLiquidGlassAndStartsOff() {
+    public void theSwitchSitsUnderLiquidGlassAndStartsOn() {
         assertEquals("glass_video_blur", Settings.GLASS_VIDEO_BLUR.key);
-        assertFalse(Settings.GLASS_VIDEO_BLUR.defaultValue);
+        assertTrue("the whole glass stack starts on now", Settings.GLASS_VIDEO_BLUR.defaultValue);
         assertFalse("it is read on each layout, so no restart", Settings.GLASS_VIDEO_BLUR.rebootApp);
-        assertFalse("off to begin with", GlassVideoBlur.wanted());
+        // A shared sandbox may carry a saved value from an earlier class, so the switch's own
+        // behavior is checked through saves, and the default itself through the field above.
         Settings.GLASS_VIDEO_BLUR.save(true);
         assertTrue(GlassVideoBlur.wanted());
+        Settings.GLASS_VIDEO_BLUR.save(false);
+        assertFalse("the switch turns it off", GlassVideoBlur.wanted());
+        Settings.GLASS_VIDEO_BLUR.save(true);
         PausedProcess.set(true);
         assertFalse("Pause Hushfeed turns it off", GlassVideoBlur.wanted());
     }
