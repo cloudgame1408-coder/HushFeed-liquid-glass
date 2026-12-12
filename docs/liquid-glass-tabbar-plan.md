@@ -1,7 +1,19 @@
 # Liquid Glass bottom tab bar — analysis and implementation plan
 
-Status: **report and plan only; no code changed yet** (per the task's "chỉ báo cáo và lập kế hoạch, chưa sửa code").
+Status: **superseded by the fork's own implementation** (see the note below).
 Prepared: 2026-12-12. Author: analysis pass over the repository and the user-supplied TikTok bundle.
+
+> **Update, same day:** while preparing the build, the fork turned out to already ship the whole
+> feature this plan set out to build: `SeeThroughBottomBar` and `FloatingBottomBar` draw the tabs
+> on a floating see-through pill, `LiquidGlassBottomBar` makes it glass, `GlassLens` is the glass
+> droplet that slides to the picked tab, `GlassVideoBlur` reads the strip of video back from the
+> player's surface and frosts it (with a plain-glass fallback where there is no surface to read,
+> which covers the SurfaceView case), `GlassRefraction` bends the blurred video at the rim on
+> Android 13+ and `GlassEdgeLight` lights the rim — each behind its own in-app switch on the
+> Feed screen page. What was missing was the "on by default" half of the request: the switches
+> all started off. The build on this branch turns the stack on by default (`Settings`,
+> `settings-defaults.json`, the three glass tests, the changelog) and ships the bundle; the plan
+> below is kept for its component table, hook inventory and build notes, not as the route taken.
 
 The scope is fixed by the request: **turn only TikTok's bottom tab bar into an iOS-style
 "Liquid Glass" material, on by default, with an adjustable tint; everything else stays as it
